@@ -1,0 +1,1 @@
+"""Industrial feeder protection model."""

@@ -1,0 +1,3 @@
+plan,cases,main_trips,passed,min_margin_ms,mean_retained_MW,mean_unserved_MWh,max_clear_ms
+Baseline,240,69,0,8.173468014384955,7.7250000000000005,2.7375000000000003,410.6139208623091
+Coordinated,240,0,240,331.4312919136446,9.9,1.65,279.1337005389432

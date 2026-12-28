@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feeder protection lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f6;color:#152e43;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1110px;margin:auto;padding:40px 30px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #b9c9d2}small,header{font-weight:700;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#17645c}h1{letter-spacing:-1.5px;line-height:1.16;font-size:clamp(30px,4vw,48px);margin:28px 0 10px}h2{font-size:19px;letter-spacing:-.3px;margin:0 0 15px}p{color:#496275;margin:5px 0 20px}section{background:#fff;border:1px solid #dae4e9;border-radius:15px;padding:22px;margin:15px 0;overflow:auto}.row{display:flex;gap:15px;flex-wrap:wrap}.row>*{flex:1;min-width:155px}label{font-size:13px;font-weight:600}select{display:block;appearance:auto;font:inherit;color:inherit;padding:10px;width:100%;margin-top:6px;border:1px solid #bacbd7;border-radius:8px;background:white}.kpi{background:#10344a;border-radius:12px;padding:17px 20px;color:white}.kpi small{color:#8cddd2;font-size:10px}.kpi b{display:block;font-size:26px;font-weight:600}table{width:100%;font-size:14px;border-collapse:collapse}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid #e0e8ec;white-space:nowrap}th{color:#557080;font-size:12px}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}.good{color:#007665}.bad{color:#ac4324}.note{background:#e1f3ed;border-radius:9px;padding:15px 18px;margin:14px 0 2px}footer{font-size:13px;color:#526777}svg{display:block;min-width:610px;width:100%;font-size:14px;font-weight:600;fill:#12354b}a{color:inherit}@media(max-width:600px){main{padding:20px 12px}section{padding:15px}.row{gap:8px}.row>*{min-width:140px}.kpi b{font-size:20px}header{font-size:9px}}
+</style>
+<main><header><span>Electrical engineering &nbsp; / &nbsp; 01   •   Distribution</span><span>Offline demo</span></header><h1>Feeder protection lab</h1>
+<p>Choose a fault on a 13.2 MW industrial network. Compare the loads that remain supplied under two relay settings.</p>
+<section class="row" id="filters"></section>
+<div id="metrics" class="row"></div>
+<section><h2>Post-trip single-line diagram</h2><svg viewBox="0 0 900 202" id="grid"></svg><div id="note" class="note"></div></section>
+<section><h2>Relay coordination and interruption impact</h2><table id="detail"></table></section>
+<footer>Hypothetical 33/11 kV system • 60 ms breaker time • 300 ms grading target • 30 min assumed interruption. A latched backup command can disconnect the main even if the local breaker clears first. No plant data or commissioned settings.</footer>
+
+</main>
+<script>
+const rows=__DATA__;
+const $=id=>document.getElementById(id);
+function control(id,label,opts){return '<label>'+label+'<select id="'+id+'">'+opts.map(t=>'<option>'+t+'</option>').join('')+'</select></label>'}
+function metrics(pairs){$('metrics').innerHTML=pairs.map(([l,v])=>'<div class="kpi"><small>'+l+'</small><b>'+v+'</b></div>').join('')}
+function table(id,heads,values){$(id).innerHTML='<thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+values.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody>'}
+const names=[...new Set(rows.map(x=>x.feeder))];
+$('filters').innerHTML=control('feed','Feeder',names)+control('kind','Fault type',['3-phase','Line-line'])+control('at','Distance (%)',[80,10,20,30,40,50,60,70,90,100])+control('src','Grid (MVA)',[500,250,750])+control('plan','Show settings',['Coordinated','Baseline']);
+function draw(){
+ const matches=rows.filter(x=>x.feeder===$('feed').value&&x.fault===$('kind').value&&x.location_pct==+$('at').value&&x.source_MVA==+$('src').value);
+ const r=matches.find(x=>x.plan===$('plan').value);
+ metrics([['Fault current',r.fault_kA.toFixed(2)+' kA'],['Relay margin',Math.round(r.margin_ms)+' ms'],['Clearing time',Math.round(r.clear_ms)+' ms'],['Load retained',r.retained_MW.toFixed(1)+' MW']]);
+ const c=r.healthy_out?'#889ba8':'#087865';
+ const txt=(x,y,s,color='#18374b')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'">'+s+'</text>';
+ const path=(d,color)=>'<path d="'+d+'" stroke="'+color+'" fill="none" stroke-width="3"/>';
+ $('grid').innerHTML=txt(450,17,'33 / 11 kV   •   20 MVA')+path('M450 25 V40','#087865')+path('M450 40 L'+(r.healthy_out?470:450)+' 60 M450 60 V80 M50 80 H850',c)+txt(337,54,r.healthy_out?'Main open':'Main closed',c)+names.map((n,i)=>{
+ const x=i*220+120,k=n===r.feeder,col=k?'#bc4526':c;
+ return path('M'+x+' 80 v21 l'+(k?17:0)+' 19 M'+x+' 120 v22',col)+txt(x,164,n)+txt(x,186,k?'FAULT ISOLATED':r.healthy_out?'OFFLINE':'SUPPLIED',col)}).join('');
+ $('note').textContent=(r.healthy_out?'The incomer trips and three healthy feeders lose supply. ':'Only the faulted feeder is disconnected. ')+(r.graded?'The relay margin meets the study target.':'The relay margin is below the study target.');
+ table('detail',['Settings','Local (ms)','Backup (ms)','Margin (ms)','Retained (MW)','Unserved (MWh)'],matches.map(x=>[x.plan,...[x.primary_ms,x.backup_ms,x.margin_ms,x.retained_MW,x.unserved_MWh].map(v=>v.toFixed(1))]));
+}
+
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);draw();
+</script></html>
