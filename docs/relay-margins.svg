@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title">
+<title id="title">Minimum backup minus primary relay operating time, by feeder</title>
+<rect width="1000" height="330" rx="16" fill="#f2f6fa"/>
+<g font-family="Arial, sans-serif" fill="#142e46">
+<text x="32" y="42" font-weight="bold" font-size="23">Minimum relay margin by feeder</text>
+<text x="32" y="70" font-size="16" fill="#48647b">60 fault conditions per feeder  ·  Time in milliseconds</text>
+<circle cx="657" cy="41" r="7" fill="#bd492b"/><text x="673" y="47" font-size="17">Baseline</text>
+<circle cx="802" cy="41" r="7" fill="#007668"/><text x="818" y="47" font-size="17">Coordinated</text>
+<path d="M212.0 110V284" stroke="#d0dce7"/><text x="212.0" y="308" font-size="16" fill="#48647b" text-anchor="middle">0</text>
+<path d="M384.0 110V284" stroke="#d0dce7"/><text x="384.0" y="308" font-size="16" fill="#48647b" text-anchor="middle">100</text>
+<path d="M556.0 110V284" stroke="#d0dce7"/><text x="556.0" y="308" font-size="16" fill="#48647b" text-anchor="middle">200</text>
+<path d="M728.0 110V284" stroke="#d0dce7"/><text x="728.0" y="308" font-size="16" fill="#48647b" text-anchor="middle">300</text>
+<path d="M900.0 110V284" stroke="#d0dce7"/><text x="900.0" y="308" font-size="16" fill="#48647b" text-anchor="middle">400</text>
+<text x="32" y="139" font-size="18" font-weight="bold">Rolling mill</text><path d="M226.05836498474213 133H782.0618220914687" stroke="#b9cbd9" stroke-width="4"/>
+<circle cx="226.05836498474213" cy="133" r="8" fill="#bd492b"/><text x="211.05836498474213" y="139" text-anchor="end" font-weight="bold" font-size="17" fill="#bd492b">8.2</text>
+<circle cx="782.0618220914687" cy="133" r="8" fill="#007668"/><text x="797.0618220914687" y="139" text-anchor="start" font-weight="bold" font-size="17" fill="#007668">331.4</text>
+<text x="32" y="183" font-size="18" font-weight="bold">Cooling pumps</text><path d="M298.45420065111443 177H829.3525254187351" stroke="#b9cbd9" stroke-width="4"/>
+<circle cx="298.45420065111443" cy="177" r="8" fill="#bd492b"/><text x="283.45420065111443" y="183" text-anchor="end" font-weight="bold" font-size="17" fill="#bd492b">50.3</text>
+<circle cx="829.3525254187351" cy="177" r="8" fill="#007668"/><text x="844.3525254187351" y="183" text-anchor="start" font-weight="bold" font-size="17" fill="#007668">358.9</text>
+<text x="32" y="227" font-size="18" font-weight="bold">Conveyors</text><path d="M329.50145687899976 221H851.7467186475039" stroke="#b9cbd9" stroke-width="4"/>
+<circle cx="329.50145687899976" cy="221" r="8" fill="#bd492b"/><text x="314.50145687899976" y="227" text-anchor="end" font-weight="bold" font-size="17" fill="#bd492b">68.3</text>
+<circle cx="851.7467186475039" cy="221" r="8" fill="#007668"/><text x="866.7467186475039" y="227" text-anchor="start" font-weight="bold" font-size="17" fill="#007668">371.9</text>
+<text x="32" y="271" font-size="18" font-weight="bold">Auxiliary plant</text><path d="M371.7407255678958 265H882.2891862171734" stroke="#b9cbd9" stroke-width="4"/>
+<circle cx="371.7407255678958" cy="265" r="8" fill="#bd492b"/><text x="356.7407255678958" y="271" text-anchor="end" font-weight="bold" font-size="17" fill="#bd492b">92.9</text>
+<circle cx="882.2891862171734" cy="265" r="8" fill="#007668"/><text x="897.2891862171734" y="271" text-anchor="start" font-weight="bold" font-size="17" fill="#007668">389.7</text>
+<path d="M728.0 108V284" stroke="#25455f" stroke-width="2" stroke-dasharray="5,5"/><text x="728.0" y="98" font-size="16" text-anchor="middle" font-weight="bold">300 ms target</text></g></svg>

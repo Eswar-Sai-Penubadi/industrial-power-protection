@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.command text eol=lf
+Demo.html linguist-generated=true
+reports/*.csv linguist-generated=true
+docs/*.svg linguist-generated=true
